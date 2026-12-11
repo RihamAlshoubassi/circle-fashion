@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>Login - Circle Fashion</title>
+
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .img {
+            background: url('img/1728568618964.webp');
+            height: 100vh;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .img:after {
+            position: absolute;
+            content: "";
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 100%;
+        }
+
+        .content {
+            top: 50%;
+            left: 50%;
+            text-align: center;
+            padding: 60px 32px;
+            width: 370px;
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: -1px 4px 28px 0px rgba(0, 0, 0, 0.75);
+            z-index: 9;
+            position: absolute;
+            transform: translate(-50%, -50%);
+        }
+
+        .content h2 {
+            color: white;
+            font-size: 33px;
+            margin: 0 0 35px 0;
+        }
+
+        .filed {
+            position: relative;
+            height: 45px;
+            width: 100%;
+            display: flex;
+            background: rgba(255, 255, 255, 0.94);
+        }
+
+        .filed input {
+            height: 100%;
+            width: 100%;
+            color: #222;
+            font-size: 16px;
+            text-align: end;
+            margin-right: 10px;
+            background: transparent;
+            border: none;
+            outline: none;
+        }
+
+        .space {
+            margin-top: 16px;
+        }
+
+        .show {
+            position: absolute;
+            left: 12px;
+            font-size: 13px;
+            color: #222;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .pass-key .show {
+            display: block;
+        }
+
+        .filed span {
+            width: 40px;
+            line-height: 45px;
+        }
+
+        .filed1 input[type="submit"] {
+            padding: 10px 20px;
+            background-color: #95bb90;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: background-color 0.3s;
+            display: block;
+            margin: 0 auto;
+            margin-top: 20px;
+            margin-bottom: 15px;
+        }
+
+        .filed1 input[type="submit"]:hover {
+            background-color: #5c7459;
+        }
+
+        .filed1 input {
+            height: 100%;
+            width: 100%;
+            border: none;
+            outline: none;
+            color: #222;
+            margin-top: 30px;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .signup {
+            color: white;
+            margin-top: 20px;
+        }
+
+        .signup a {
+            color: black;
+            font-weight: 500;
+            text-decoration: none;
+        }
+
+        .signup a:hover {
+            color: #5c7459;
+            text-decoration: underline;
+        }
+
+        .forgot-password a {
+            color: black;
+            font-weight: 500;
+            text-decoration: none;
+        }
+
+        .forgot-password a:hover {
+            color: #5c7459;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="img">
+        <div class="content">
+            <h2>Log in</h2>
+            <form action="#">
+                <div class="filed">
+                    <input type="text" required placeholder="Enter Name">
+                </div>
+                <div class="filed space">
+                    <input type="password" class="pass-key" required placeholder="Enter password">
+                    <span class="show">Show</span>
+                </div>
+                <div class="filed1">
+                    <input type="submit" value="Sign in" onclick="window.location.href='index.html';">
+                </div>
+            </form>
+            <div class="forgot-password">
+                <a href="forgetPass.html">Forgot Password?</a>
+            </div>
+            <div class="signup">Create new account
+                <a href="up.html">SignUp</a>
+            </div>
+        </div>
+    </div>
+
+    <script type="text/javascript" src="js/log.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Profile - Circle Fashion</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="bootstrap/css/all.min.css">
+  <link rel="stylesheet" href="bootstrap/css/bootstrap.css">
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.1.3/dist/css/bootstrap.min.css"
+    integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Arial', sans-serif;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      margin-top: 100px;
+    }
+
+    .profile-container {
+      flex: 1;
+      width: 80%;
+      max-width: 1000px;
+      background-color: #fff;
+      padding: 30px;
+      margin: 30px auto;
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Header Section */
+    .profile-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      color: #586842;
+      font-size: 2.5em;
+      font-weight: bold;
+    }
+
+    .btn-change {
+      padding: 10px 20px;
+      background-color: #95bb90;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1.1em;
+      transition: background-color 0.3s;
+    }
+
+    .btn-change:hover {
+      background-color: #5c7459;
+    }
+
+    .profile-info {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 30px;
+    }
+
+    .profile-picture {
+      text-align: center;
+      margin-right: 20px;
+    }
+
+    .profile-picture img {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      cursor: pointer;
+    }
+
+    .personal-info {
+      flex-grow: 1;
+      margin-right: 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .payment-info {
+      width: 300px;
+    }
+
+    .donation-table {
+      width: 100%;
+      margin-bottom: 30px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th,
+    td {
+      padding: 12px;
+      border: 1px solid #ddd;
+      text-align: center;
+    }
+
+    th {
+      background-color: #95bb90;
+      color: white;
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="navbar navbar-expand-lg navbar-light bg-light py-3 fixed-top">
+    <div class="container">
+      <img class="logo" src="img/circle logoo.png" onclick="window.location.href='index.html';">
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span<i id="bar" class="fa-solid fa-bars"></i></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav ml-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="shoop.html">Shop</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="blog.html">Blog</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="about.html">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="cont.html">Contact Us</a>
+          </li>
+          <li class="nav-item">
+            <a href="shoop.html">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <a href="cart.html">
+                <i class="fa-solid fa-bag-shopping"></i></a>
+              <a href="profile.html">
+                <i class="fa-solid fa-user"></i>
+              </a>
+          </li>
+      </div>
+    </div>
+  </nav>
+  <div class="profile-container">
+    <!-- Header Section -->
+    <header class="profile-header">
+      <h1>User Profile</h1>
+      <button class="btn-change" onclick="window.location.href='Donation.html'">Go to Donation Page</button>
+    </header>
+
+    <!-- Profile Info Section -->
+    <section class="profile-info">
+      <div class="profile-picture">
+        <img src="img/user-profile-icon-free-vector.jpg" alt="Profile Picture" id="profileImage"
+          onclick="document.getElementById('profilePicInput').click();">
+        <input type="file" id="profilePicInput" style="display: none;" accept="image/*"
+          onchange="loadProfilePic(event)">
+      </div>
+
+      <div class="personal-info">
+        <p><strong>Username:</strong> Mohammad </p>
+        <p><strong>Email:</strong> moh@hotmail.com</p>
+        <div class="password-button-container">
+          <button class="btn-change" onclick="window.location.href='changePassword.html'">Change Password</button>
+        </div>
+      </div>
+
+      <div class="payment-info">
+        <h2>Visa Card Information</h2>
+        <p><strong>Card Number:</strong> **** **** **** 1234</p>
+        <p><strong>Expiration Date:</strong> 12/25</p>
+        <p><strong>CVV:</strong> ***</p>
+      </div>
+    </section>
+
+    <!-- Donations Table Section -->
+    <section class="donation-table">
+      <h2>Your Donations</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Clothing Type</th>
+            <th>Condition</th>
+            <th>Quantity</th>
+            <th>Date Donated</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Shirts</td>
+            <td>New</td>
+            <td>5</td>
+            <td>2024-01-15</td>
+          </tr>
+          <tr>
+            <td>Pants</td>
+            <td>Used</td>
+            <td>3</td>
+            <td>2024-02-02</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+  <footer class="mt-5 py-5">
+    <div class="row container mx-auto pt-5">
+      <div id="about" class="footer-one col-lg-3 col-md-6 col-12">
+        <img class="logo" src="img/circle logoo.png">
+        <p class="pt-3">we're not just creating fashion; We're creating a movement for a greener,
+          <br> more responsible tomorrow. Join us and make a lasting impact through sustainable fashion choices.
+        </p>
+      </div>
+      <div class="footer-one col-lg-3 col-md-6 col-12 mb-3">
+        <h5 class="pd-2">Featured</h5>
+        <ul class="text-uppercase list-unstyled">
+          <li><a href="#">men</a></li>
+          <li><a href="#">women</a></li>
+          <li><a href="#">boys</a></li>
+          <li><a href="#">girls</a></li>
+          <li><a href="#">new arrivals</a></li>
+          <li><a href="#">drees</a></li>
+          <li><a href="#">clothes</a></li>
+        </ul>
+      </div>
+      <div id="contact" class="footer-one col-lg-3 col-md-6 col-12 mb-3">
+        <h5 class="pd-2">Contact Us</h5>
+        <div>
+          <h6 class="text-uppercase">Address</h6>
+          <a href="https://www.google.com/maps/search/?api=1&query=123+STREET+NAME,+CITY,+KSA" target="_blank">123
+            STREET NAME, CITY, KSA</a>
+        </div>
+        <div>
+          <h6 class="text-uppercase">Phone</h6>
+          <a href="tel:+972 567-221-729">+972 567-221-729</a>
+        </div>
+        <div>
+          <h6 class="text-uppercase">Email</h6>
+          <a href="mailto:Dreamerswin251@gmail.com">Dreamerswin251@gmail.com</a>
+        </div>
+      </div>
+      <div class="footer-one col-lg-3 col-md-6 col-12">
+        <h5 class="pd-2">Instagram</h5>
+        <div class="row">
+          <img class="img-fluid w-25 h-100 m-2" src="img/insta/8.png">
+          <img class="img-fluid w-25 h-100 m-2" src="img/insta/7.png">
+          <img class="img-fluid w-25 h-100 m-2" src="img/insta/9.png">
+          <img class="img-fluid w-25 h-100 m-2" src="img/insta/6.png">
+          <img class="img-fluid w-25 h-100 m-2" src="img/insta/5.png">
+
+        </div>
+      </div>
+    </div>
+    <div class="copyright mt-5">
+      <div class="row container mx-autp">
+        <div class="col-lg-3 col-md-6 col-12 mb">
+          <img src="img/img/payment.png">
+        </div>
+        <div class="col-lg-4 col-md-6 col-12 text-nowrap mb-2">
+          <p>Circle eCommerce © 2023. ALL Rights Reserved</p>
+        </div>
+        <div class="col-lg-4 col-md-6 col-12">
+          <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="bootstrap/js/jquery-3.7.1.min.js"></script>
+  <script src="bootstrap/js/popper.min.js"></script>
+  <script src="bootstrap/js/bootstrap.js"></script>
+
+  <script>
+    function loadProfilePic(event) {
+      var image = document.getElementById('profileImage');
+      image.src = URL.createObjectURL(event.target.files[0]);
+    }
+  </script>
+</body>
+
+</html>

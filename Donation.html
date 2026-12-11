@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clothing Donation Form - Circle Fashion</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: #333;
+            padding: 50px;
+            margin-top: 100px;
+            background: url('img/donate.jpg') no-repeat center center fixed;
+            background-size: cover;
+        }
+
+
+        .container {
+            background: rgba(255, 255, 255, 0.7);
+            box-shadow: -1px 4px 28px 0px rgba(0, 0, 0, 0.75);
+            padding: 40px;
+
+            border-radius: 10px;
+            max-width: 450px;
+            width: 100%;
+            text-align: center;
+            margin: 20px;
+        }
+
+        h1 {
+            color: #95bb90;
+            font-size: 2em;
+            font-weight: bold;
+            margin-bottom: 20px;
+            margin-top: 50px;
+        }
+
+        p {
+            color: #555;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin-top: 5px;
+            font-size: 1em;
+            color: #333;
+            background-color: #f7f7f7;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #007bff;
+            outline: none;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: #95bb90;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: background-color 0.3s;
+            display: block;
+            margin: 0 auto;
+        }
+
+        button:hover {
+            background-color: #5c7459;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        #confirmationMessage {
+            margin-top: 20px;
+            color: #28a745;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+                border-radius: 8px;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+
+            button {
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Donate Your Clothes</h1>
+        <p>Join us in making a difference by donating your unused clothes to those in need.</p>
+        <form id="donationForm">
+            <div class="form-group">
+                <label for="name">Donor Name:</label>
+                <input type="text" id="name" name="name" placeholder="Enter your name" required>
+            </div>
+            <div class="form-group">
+                <label for="clothingType">Clothing Type:</label>
+                <select id="clothingType" name="clothingType" required>
+                    <option value="" disabled selected>Select clothing type</option>
+                    <option value="Shirts">Shirts</option>
+                    <option value="Pants">Pants</option>
+                    <option value="Jackets">Jackets</option>
+                    <option value="Dresses">Dresses</option>
+                    <option value="Trenchcoats">Trenchcoats</option>
+                    <option value="Jackets">Jackets</option>
+                    <option value="Blazers">Blazers</option>
+                    <option value="Skirts">Skirts</option>
+                    <option value="Jumpsuits">Jumpsuits</option>
+                    <option value="Jackets">Jackets</option>
+
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="condition">Condition:</label>
+                <select id="condition" name="condition" required>
+                    <option value="" disabled selected>Select condition</option>
+                    <option value="New">New</option>
+                    <option value="Used">Used</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="quantity">Quantity:</label>
+                <input type="number" id="quantity" name="quantity" min="1" placeholder="Enter quantity" required>
+            </div>
+            <div class="form-group">
+                <label for="notes">Additional Notes:</label>
+                <textarea id="notes" name="notes" rows="4" placeholder="Any special notes"></textarea>
+            </div>
+            <button type="submit" onclick="window.location.href='profile.html';">Donate Now</button>
+        </form>
+
+        <div id="confirmationMessage" class="hidden">
+            <h2>Thank You for Your Donation!</h2>
+            <p>Your generous contribution will make a difference.</p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('donationForm').addEventListener('submit', function (event) {
+            event.preventDefault();
+
+            // Collect the input values
+            const name = document.getElementById('name').value;
+            const clothingType = document.getElementById('clothingType').value;
+            const condition = document.getElementById('condition').value;
+            const quantity = document.getElementById('quantity').value;
+            const notes = document.getElementById('notes').value;
+
+            // Display confirmation message
+            document.getElementById('confirmationMessage').classList.remove('hidden');
+
+            // Reset the form
+            document.getElementById('donationForm').reset();
+
+            // Log the data to the console (you can replace this with a server-side logic)
+            console.log(`Donation from ${name}: ${quantity} piece(s) of ${clothingType} in ${condition} condition. Notes: ${notes}`);
+        });
+    </script>
+</body>
+
+</html>
