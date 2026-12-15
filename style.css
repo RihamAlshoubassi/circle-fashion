@@ -429,3 +429,20 @@ footer .copyright a:hover {
     align-items: center;
     margin-bottom: 10px;
 }
+
+/* hero text card */
+#Home .container {
+    background: rgba(255, 255, 255, 0.88);
+    padding: 32px 40px;
+    border-radius: 16px;
+    max-width: 620px;
+    margin-left: 24px;
+}
+
+#Home h1 {
+    color: #354933 !important;
+}
+
+#Home h1 span {
+    color: #688C64 !important;
+}
